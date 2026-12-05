@@ -1,9 +1,11 @@
 import streamlit as st
+from datetime import datetime
 from openai import OpenAI
 import json
 import random
 
 client = OpenAI(api_key = st.secrets["OPENAI_API_KEY"])
+today = datetime.now().strftime("%A, %B %d, %Y")
 st.title("Welcome to Find My News")
 troll = st.button("Give feedback")
 if "troll_num" not in st.session_state:
@@ -20,7 +22,7 @@ if st.session_state.play_music:
     st.audio(music_dict[st.session_state.troll_num], autoplay = True)
 
 with st.form("my_form"):
-    location_q = st.text_input("What location do you want to here about?")
+    location_q = st.text_input("What location do you want to hear about?")
     if not location_q:
         location_q = ("any location")
 
@@ -34,7 +36,7 @@ with st.form("my_form"):
     " Don't give more than 4 news stories at a time, unless the user asks for more." \
     " To make sure your stories are real, make sure you find them from sources you can trust." \
     " Always include emojis. " \
-    "Make sure to number them and put them in a list format. Make sure it is recent."
+    "Make sure to number them and put them in a list format. Make sure it is recent. Today's date is " + today
 
     user_prompt = "Tell me about" + location_q + "and I don't want to hear about" + filter_q
 
